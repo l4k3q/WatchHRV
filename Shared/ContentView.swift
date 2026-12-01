@@ -65,34 +65,32 @@ struct ContentView: View {
 
                     #if os(watchOS)
                     liveWorkoutSection
-                    #endif
 
+                    refreshButton
+                        .frame(maxWidth: .infinity, alignment: .center)
+                    #endif
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
             }
+            #if os(iOS)
+            // iPhone keeps the refresh button pinned; on the small Watch screen it
+            // sits at the end of the list so the score stays fully visible.
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                Button {
-                    // Anchored queries update all metrics, baselines and trends,
-                    // including late arrivals, without re-reading 30 days each tap.
-                    manager.refresh()
-                } label: {
-                    Label("读取最新记录", systemImage: "arrow.clockwise")
-                }
-                .buttonStyle(SketchButtonStyle(seed: 3))
-                .disabled(manager.isLoading)
-                .frame(maxWidth: .infinity, alignment: .center)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(palette.paper.opacity(0.94))
-                .overlay(alignment: .top) {
-                    SketchUnderline(seed: 12)
-                        .stroke(palette.ink.opacity(0.6),
-                                style: StrokeStyle(lineWidth: 1, lineCap: .round))
-                        .frame(height: 3)
-                        .padding(.horizontal, 24)
-                }
+                refreshButton
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(palette.paper.opacity(0.94))
+                    .overlay(alignment: .top) {
+                        SketchUnderline(seed: 12)
+                            .stroke(palette.ink.opacity(0.6),
+                                    style: StrokeStyle(lineWidth: 1, lineCap: .round))
+                            .frame(height: 3)
+                            .padding(.horizontal, 24)
+                    }
             }
+            #endif
         }
         .foregroundStyle(palette.text)
         .fontDesign(.rounded)
@@ -114,6 +112,18 @@ struct ContentView: View {
                 manager.refresh()
             }
         }
+    }
+
+    private var refreshButton: some View {
+        Button {
+            // Anchored queries update all metrics, baselines and trends,
+            // including late arrivals, without re-reading 30 days each tap.
+            manager.refresh()
+        } label: {
+            Label("读取最新记录", systemImage: "arrow.clockwise")
+        }
+        .buttonStyle(SketchButtonStyle(seed: 3))
+        .disabled(manager.isLoading)
     }
 
     private func scoreCard(_ current: HRVSnapshot, expired: Bool,
@@ -140,7 +150,7 @@ struct ContentView: View {
     #if os(iOS)
     private func trendCard(_ points: [HRVDailyPoint], palette: SketchPalette) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            SketchHeading(title: "近 7 天 HRV 中位数", systemImage: "chart.xyaxis.line", seed: 6)
+            SketchHeading(title: "近 30 天 HRV 中位数", systemImage: "chart.xyaxis.line", seed: 6)
             Chart(points) { item in
                 AreaMark(x: .value("日期", item.day), y: .value("HRV", item.value))
                     .interpolationMethod(.catmullRom)
@@ -152,14 +162,15 @@ struct ContentView: View {
                     .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
                     .foregroundStyle(palette.warm)
                 PointMark(x: .value("日期", item.day), y: .value("HRV", item.value))
-                    .symbolSize(36)
+                    .symbolSize(points.count > 14 ? 14 : 36)
                     .foregroundStyle(palette.coral)
             }
             .chartXAxis {
-                AxisMarks(values: .stride(by: .day)) { _ in
+                // 30 daily points: a gridline per week keeps the axis readable.
+                AxisMarks(values: .stride(by: .day, count: 7)) { _ in
                     AxisGridLine(stroke: StrokeStyle(lineWidth: 0.6, lineCap: .round, dash: [2, 4]))
                         .foregroundStyle(palette.ink)
-                    AxisValueLabel(format: .dateTime.weekday(.narrow))
+                    AxisValueLabel(format: .dateTime.month(.defaultDigits).day())
                 }
             }
             .chartYAxis {
@@ -169,7 +180,7 @@ struct ContentView: View {
                     AxisValueLabel()
                 }
             }
-            .frame(height: 150)
+            .frame(height: 170)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .sketchCard(seed: 6)

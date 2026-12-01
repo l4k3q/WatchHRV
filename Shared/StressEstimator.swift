@@ -262,7 +262,6 @@ nonisolated enum StressEstimator {
             guard let medianValue = median(values.map(\.value)) else { return nil }
             return HRVDailyPoint(day: day, value: medianValue)
         }.sorted { $0.day < $1.day }
-        let last7 = dailyPoints.filter { $0.day >= (calendar.date(byAdding: .day, value: -6, to: today) ?? today) }
 
         // Baselines deliberately exclude today to prevent today's signal moving its own target.
         let historicalHRVDays = dailyPoints.filter { $0.day < today }
@@ -299,7 +298,7 @@ nonisolated enum StressEstimator {
             restingHR: latestRest?.value,
             relativeLoad: nil, scoredHRVAt: nil, level: "等待评估",
             explanation: "正在检查数据是否足够新，以及是否处于静息状态。",
-            quality: "待评估", dailyHRV: last7
+            quality: "待评估", dailyHRV: dailyPoints
         )
 
         snap.latestHRVIsMindful = latestHRV.map {
