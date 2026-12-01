@@ -10,6 +10,12 @@
 			path = ContentView.swift;
 			sourceTree = "<group>";
 		};
+		5E7C1A2B9D3F4E6A8B0C1D2E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SketchStyle.swift;
+			sourceTree = "<group>";
+		};
 		9D136C993BAD7FEC19309D7B = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -97,6 +103,7 @@
 				9D136C993BAD7FEC19309D7B,
 				D08E1E0F2C0451298D0891A1,
 				7C9998E1959DFCF6B5AF7EC5,
+				5E7C1A2B9D3F4E6A8B0C1D2E,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -149,6 +156,14 @@
 				C96A533C002CB8C6E5EC565B,
 			);
 			sourceTree = "<group>";
+		};
+		5E7C1A2B9D3F4E6A8B0C1D2F = {
+			isa = PBXBuildFile;
+			fileRef = 5E7C1A2B9D3F4E6A8B0C1D2E;
+		};
+		5E7C1A2B9D3F4E6A8B0C1D30 = {
+			isa = PBXBuildFile;
+			fileRef = 5E7C1A2B9D3F4E6A8B0C1D2E;
 		};
 		56404D4C73B6AF2BD2839B45 = {
 			isa = PBXBuildFile;
@@ -216,6 +231,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				56404D4C73B6AF2BD2839B45,
+				5E7C1A2B9D3F4E6A8B0C1D2F,
 				0F9BFE6683B332DAA0E7C7F2,
 				226F4D4586C1A93254DE95DC,
 				C538F7585E91146AA7C710EB,
@@ -228,6 +244,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				83CA88F1F83374D4B8FC64CE,
+				5E7C1A2B9D3F4E6A8B0C1D30,
 				12012D6F950D79975E8F8BD0,
 				0A4A34752C4299C32A79535C,
 				91E0D0504BE558D7AF172136,
