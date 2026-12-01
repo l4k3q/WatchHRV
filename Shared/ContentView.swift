@@ -129,7 +129,7 @@ struct ContentView: View {
                     .font(.caption)
                     .foregroundStyle(palette.peach)
             }
-            Text("质量：\(current.quality)")
+            Text(current.quality)
                 .font(.caption2).foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
         }
